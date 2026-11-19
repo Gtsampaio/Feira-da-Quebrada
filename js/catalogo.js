@@ -1,7 +1,6 @@
-import { produtos } from "./dados.js";
+import { produtos, empreendedores } from "./dados.js";
 
 const produtosPorPagina = 8;
-
 const grade = document.querySelector("#produtos-grid");
 const busca = document.querySelector("#buscar-produtos");
 const formularioBusca = document.querySelector("#form-busca");
@@ -27,13 +26,10 @@ function obterProdutosFiltrados() {
   return produtos.filter((produto) => {
     const correspondeCategoria =
       categoriaAtual === "Todas" || produto.categoria === categoriaAtual;
-
     const termo = termoBusca.toLocaleLowerCase("pt-BR");
-
     const correspondeBusca =
       produto.nome.toLocaleLowerCase("pt-BR").includes(termo) ||
       produto.categoria.toLocaleLowerCase("pt-BR").includes(termo);
-
     return correspondeCategoria && correspondeBusca;
   });
 }
@@ -48,9 +44,7 @@ function formatarPreco(preco) {
 function renderizarProdutos() {
   const gradeProdutos = document.getElementById("produtos-grid");
   gradeProdutos.classList.remove("animando");
-
   void gradeProdutos.offsetWidth;
-
   gradeProdutos.classList.add("animando");
 
   const filtrados = obterProdutosFiltrados();
@@ -64,41 +58,35 @@ function renderizarProdutos() {
   const produtosPagina = filtrados.slice(inicio, inicio + produtosPorPagina);
 
   grade.innerHTML = produtosPagina
-    .map(
-      (produto) => `
+    .map((produto) => {
+      const empreendedor = empreendedores.find(
+        (item) => item.id === produto.empreendedorId,
+      );
+      const seloVip = empreendedor?.vip
+        ? `<img src="../assets/icons/verificado.svg" alt="Vendedor VIP" class="selo-vip">`
+        : "";
+
+      return `
         <article class="produto-card">
-            <a
-                href="detalhes.html?id=${produto.id}"
-                class="produto-imagem"
-                aria-label="Ver detalhes de ${produto.nome}"
-            >
-                <img
-                    src="${produto.imagens?.[0]}"
-                    alt="${produto.nome}"
-                    loading="lazy"
-                >
+          <a href="detalhes.html?id=${produto.id}" class="produto-imagem" aria-label="Ver detalhes de ${produto.nome}">
+            <img src="${produto.imagens?.[0]}" alt="${produto.nome}" loading="lazy">
+          </a>
+          <div class="produto-info">
+            <h2>${produto.nome}</h2>
+            <p class="produto-categoria">${produto.categoria}</p>
+            <p class="produto-preco">${formatarPreco(produto.preco)}</p>
+            <a href="detalhes.html?id=${produto.id}" class="produto-detalhes">
+              Ver detalhes
             </a>
-
-            <div class="produto-info">
-                <h2>${produto.nome}</h2>
-                <p class="produto-categoria">${produto.categoria}</p>
-                <p class="produto-preco">${formatarPreco(produto.preco)}</p>
-
-                <a
-                    href="detalhes.html?id=${produto.id}"
-                    class="produto-detalhes"
-                >
-                    Ver detalhes
-                </a>
-            </div>
+          </div>
+          ${seloVip}
         </article>
-    `,
-    )
+      `;
+    })
     .join("");
 
   mensagemVazia.hidden = filtrados.length > 0;
   paginacao.hidden = filtrados.length === 0;
-
   renderizarPaginacao(totalPaginas);
 }
 
@@ -107,7 +95,6 @@ function renderizarPaginacao(totalPaginas) {
 
   for (let pagina = 1; pagina <= totalPaginas; pagina++) {
     const botao = document.createElement("button");
-
     botao.type = "button";
     botao.className = "pagina-numero";
     botao.textContent = pagina;
@@ -147,11 +134,9 @@ filtros.forEach((filtro) => {
   filtro.addEventListener("click", () => {
     categoriaAtual = filtro.dataset.categoria;
     paginaAtual = 1;
-
     filtros.forEach((item) => {
       item.classList.remove("ativo");
     });
-
     filtro.classList.add("ativo");
     renderizarProdutos();
   });
@@ -168,7 +153,6 @@ proxima.addEventListener("click", () => {
   const totalPaginas = Math.ceil(
     obterProdutosFiltrados().length / produtosPorPagina,
   );
-
   if (paginaAtual < totalPaginas) {
     paginaAtual++;
     renderizarProdutos();

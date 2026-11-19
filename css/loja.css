@@ -352,6 +352,20 @@
   text-align: center;
 }
 
+.card-produto-loja {
+    position: relative;
+}
+
+.card-produto-loja > .selo-vip {
+    position: absolute;
+    width: 32px !important;
+    height: 32px !important;
+    right: 10px;
+    bottom: 10px;
+    object-fit: contain;
+    z-index: 2;
+}
+
 @media (max-width: 750px) {
   .pagina-loja .perfil-loja {
     grid-template-columns: 1fr;

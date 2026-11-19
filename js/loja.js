@@ -59,6 +59,15 @@ if (!empreendedor) {
     produtosDoEmpreendedor.forEach((produto) => {
       const card = document.createElement("article");
       card.classList.add("card-produto-loja");
+      const seloVip = empreendedor.vip
+            ? `
+                <img
+                    src="../assets/icons/verificado.svg"
+                    alt="Vendedor VIP"
+                    class="selo-vip"
+                >
+            `
+            : "";
       card.innerHTML = `
                 <img
                     src="${produto.imagens[0]}"
@@ -77,6 +86,7 @@ if (!empreendedor) {
                         Ver detalhes
                     </a>
                 </div>
+                ${seloVip}
             `;
       listaProdutos.appendChild(card);
     });
