@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Feira da Quebrada</title>
+    <link rel="icon" href="../assets/icons/coroa.svg" type="svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Nunito:wght@200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/login.css" />
+  </head>
+  <body>
+    <header id="cabecalho"></header>
+    <main class="pagina-login">
+      <section class="cartao-login">
+        <div class="logo-login">
+          <h1>
+            Feira da
+            <img class="coroa" src="../assets/icons/coroa.svg" />
+            <br />
+            Quebrada
+          </h1>
+        </div>
+        <form id="formulario-login">
+          <input
+            type="hidden"
+            id="perfil-selecionado"
+            name="perfil"
+            value="empreendedor"
+          />
+          <div class="campo-login">
+            <label for="usuario">Usuário</label>
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              placeholder="Email ou CPF"
+              required
+            />
+          </div>
+          <div class="campo-login">
+            <label for="senha">Senha</label>
+            <input
+              type="password"
+              id="senha"
+              name="senha"
+              placeholder="Digite sua senha"
+              required
+            />
+          </div>
+          <div class="opcoes-login">
+            <label class="lembrar-login">
+              <input type="checkbox" name="lembrar" />
+              Lembre de mim
+            </label>
+            <a href="#" class="link-login">Esqueci a senha</a>
+          </div>
+          <button type="submit" class="botao-login">Login</button>
+          <p class="cadastro-login">
+            Gostaria de anunciar seu produto?
+            <a href="cadastro.html">Cadastre-se</a>
+          </p>
+          <div class="divisor-login">
+            <span>ou</span>
+          </div>
+          <a href="../index.html" class="visitante-login">
+            Continuar como visitante
+          </a>
+        </form>
+      </section>
+    </main>
+    <footer id="rodape"></footer>
+    <script type="module" src="../js/login.js"></script>
+    <script type="module" src="../js/script.js"></script>
+  </body>
+</html>

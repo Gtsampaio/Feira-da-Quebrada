@@ -1,0 +1,151 @@
+.pagina-login {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.pagina-login::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  background-image: url("../assets/img/loginBack.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px) grayscale(30%);
+  z-index: -1;
+}
+
+.cartao-login {
+  width: 100%;
+  max-width: 600px;
+  padding: 18px 44px 20px;
+  background-color: var(--verde);
+  border-radius: 12px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+}
+
+.logo-login {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.logo-login h1 {
+  font-family: "Afacad Flux", sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 0.85;
+}
+
+.coroa {
+  width: 10%;
+}
+
+.campo-login {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+
+.campo-login label {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.campo-login input {
+  width: 100%;
+  height: 37px;
+  padding: 0 14px;
+  background-color: transparent;
+  border: 2px solid #ffffff;
+  border-radius: 15px;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.8rem;
+}
+
+.campo-login input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.campo-login input:focus {
+  border-color: #ffc928;
+}
+
+.opcoes-login {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -7px;
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+}
+
+.lembrar-login {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lembrar-login input {
+  accent-color: var(--terracota);
+}
+
+.link-login,
+.cadastro-login a,
+.visitante-login {
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.botao-login {
+  width: 100%;
+  height: 34px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 15px;
+  color: var(--grafite);
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botao-login:hover {
+  background-color: #f4ebdd;
+}
+
+.cadastro-login {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.divisor-login {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.visitante-login {
+  display: block;
+  text-align: center;
+  font-size: 1rem;
+}
+
+@media (max-width: 500px) {
+  .cartao-login {
+    padding: 22px 28px;
+  }
+}
