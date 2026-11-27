@@ -62,16 +62,22 @@ main {
   align-items: center;
 }
 
-.navegacao ul a {
+.navegacao ul a,
+.navegacao ul .btn-sair {
   display: inline-block;
   color: #fff;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   font-size: 18px;
   transition:
     transform 0.3s ease,
     color 0.2s ease;
-}
-
-.navegacao ul a:hover {
+  }
+  
+  .navegacao ul a:hover,
+  .navegacao ul .btn-sair:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
   transform: scale(1.05);
@@ -91,6 +97,22 @@ main {
 
 .btn-icone:hover {
   transform: scale(1.1);
+}
+
+.perfil-logado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.perfil-logado img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 #rodape {
