@@ -1,0 +1,44 @@
+import { empreendedores } from "./dados.js";
+
+export default function createHeaderEmpreendedor() {
+  const headerEmpreendedor = document.getElementById("cabecalho");
+  const isSubpage = window.location.pathname.includes("/pages/");
+  const root = isSubpage ? ".." : ".";
+  const idLogado = Number(sessionStorage.getItem("empreendedorLogado"));
+  const empreendedor = empreendedores.find((item) => item.id === idLogado);
+  const fotoPerfil = empreendedor
+    ? `${root}/${empreendedor.foto}`
+    : `${root}/assets/imgs/perfil-padrao.png`;
+  headerEmpreendedor.innerHTML = `<div class="container-cabecalho">
+        <div class="logo">
+          <a href="${root}/index.html">
+            <img src="${root}/assets/icons/logo.svg" alt="logo" />
+          </a>
+        </div>
+        <nav class="navegacao">
+          <ul>
+            <li><a href="${root}/index.html">Início</a></li>
+            <li><a href="${root}/pages/catalogo.html">Catálogo</a></li>
+            <li><a href="${root}/pages/parceiros.html">Parceiros</a></li>
+            <li><a href="${root}/pages/loja.html?id=${idLogado}">Meus produtos</a></li>
+            <li>
+              <button type="button" id="btnSair" class="btn-sair">Sair</button>
+            </li>
+            <li>
+              <a href="${root}/pages/loja.html?id=${idLogado}" class="perfil-logado">
+                <img src="${fotoPerfil}" alt="Foto de perfil">
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>`;
+  const btnSair = document.getElementById("btnSair");
+  if (btnSair) {
+    btnSair.addEventListener("click", () => {
+      sessionStorage.removeItem("perfilUsuario");
+      sessionStorage.removeItem("usuarioLogado");
+      sessionStorage.removeItem("empreendedorLogado");
+      window.location.href = `${root}/index.html`;
+    });
+  }
+}
