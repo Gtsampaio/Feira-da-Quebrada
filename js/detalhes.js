@@ -1,4 +1,4 @@
-import { produtos } from "./dados.js";
+import { produtos, empreendedores } from "./dados.js";
 
 const parametrosURL = new URLSearchParams(window.location.search);
 const idProduto = Number(parametrosURL.get("id"));
@@ -6,6 +6,7 @@ const produto = produtos.find((item) => item.id === idProduto);
 const paginaDetalhes = document.querySelector(".pagina-detalhes");
 const nomeProduto = document.getElementById("nome-produto");
 const categoriaProduto = document.getElementById("categoria-produto");
+const localizacaoProduto = document.getElementById("localizacao-produto");
 const precoProduto = document.getElementById("preco-produto");
 const descricaoProduto = document.getElementById("descricao-produto");
 const empreendedorProduto = document.getElementById("empreendedor-produto");
@@ -13,9 +14,9 @@ const contatoProduto = document.getElementById("contato-produto");
 const entregaProduto = document.getElementById("entrega-produto");
 const imagemPrincipal = document.getElementById("imagem-principal");
 const miniaturas = document.getElementById("miniaturas");
-const botaoEditar = document.getElementById("botao-editar");
-const botaoExcluir = document.getElementById("botao-excluir");
 const lojaEmpreendedor = document.getElementById("empreendedor-produto");
+const seloVip = document.getElementById("selo-vip");
+const acoesProduto = document.getElementById("acoes-produto");
 
 if (!produto) {
   paginaDetalhes.innerHTML = `
@@ -39,6 +40,68 @@ if (!produto) {
     currency: "BRL",
   });
 
+  const empreendedor = empreendedores.find(
+    (item) => item.id === produto.empreendedorId,
+  );
+
+  seloVip.hidden = !empreendedor?.vip;
+
+  const idEmpreendedorLogado = Number(
+    sessionStorage.getItem("empreendedorLogado"),
+  );
+
+  const perfil = sessionStorage.getItem("perfilUsuario");
+
+  const eDono =
+    perfil === "empreendedor" &&
+    idEmpreendedorLogado === produto.empreendedorId;
+
+  if (eDono) {
+    acoesProduto.innerHTML = `
+    <a href="cadastro.html?id=${produto.id}" class="botao-editar">
+      <img src="../assets/icons/lapis.svg" alt="" />
+      Editar
+    </a>
+
+    <button type="button" class="botao-excluir" id="botao-excluir">
+      Excluir
+    </button>
+  `;
+
+    const botaoExcluir = document.getElementById("botao-excluir");
+
+    botaoExcluir.addEventListener("click", () => {
+      const confirmar = confirm(
+        `Tem certeza que deseja excluir "${produto.nome}"?`,
+      );
+
+      if (confirmar) {
+        alert(
+          "A exclusão ainda precisa ser conectada ao armazenamento dos produtos.",
+        );
+      }
+    });
+  } else {
+    const telefone = produto.contato.replace(/\D/g, "");
+    const whatsapp = telefone.startsWith("55") ? telefone : `55${telefone}`;
+
+    acoesProduto.innerHTML = `
+    <a href="loja.html?id=${produto.empreendedorId}" class="botao-editar">
+      Visitar loja
+    </a>
+
+    <a
+      href="https://wa.me/${whatsapp}"
+      class="botao-contato"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Entrar em contato
+    </a>
+  `;
+  }
+
+  localizacaoProduto.textContent = empreendedor.local;
   descricaoProduto.textContent = produto.descricao;
   empreendedorProduto.textContent = produto.empreendedor;
   contatoProduto.textContent = produto.contato;
@@ -70,7 +133,7 @@ if (!produto) {
     });
     miniaturas.appendChild(miniatura);
   });
-  lojaEmpreendedor.href = `loja.html?id=${produto.empreendedorId}`
+  lojaEmpreendedor.href = `loja.html?id=${produto.empreendedorId}`;
   botaoEditar.href = `cadastro.html?id=${produto.id}`;
   botaoExcluir.addEventListener("click", () => {
     const confirmar = confirm(

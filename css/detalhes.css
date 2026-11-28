@@ -108,6 +108,61 @@ main {
   font-weight: 700;
 }
 
+.titulo-produto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.titulo-produto h1 {
+  margin: 0 0 10px;
+}
+
+.selo-vip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.selo-vip[hidden] {
+  display: none;
+}
+
+.selo-vip {
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  position: relative;
+  cursor: pointer;
+}
+
+.selo-vip::after {
+  content: "Essa é a prova que você apoia a nossa comunidade e passou nos nossos testes de confiança!";
+  position: absolute;
+  top: 120%;
+  left: -600%;
+  transform: translateX(-50%);
+  background-color: var(--verde);
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 1rem;
+  flex-wrap: wrap;
+  min-width: 400px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.selo-vip:hover::after {
+  opacity: 1;
+}
+
 .categoria-produto {
   display: inline-block;
   padding: 5px 16px;
@@ -193,7 +248,8 @@ main {
 }
 
 .botao-editar,
-.botao-excluir {
+.botao-excluir,
+.botao-contato {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,9 +273,22 @@ main {
   background-color: var(--terracota);
 }
 
+.botao-contato {
+  border: 2px solid var(--verde);
+  color: black;
+  transition:
+    background-color 0.5s ease,
+    color 0.3s ease;
+}
+
 .botao-editar:hover,
 .botao-excluir:hover {
   opacity: 0.85;
+}
+
+.botao-contato:hover {
+  background-color: var(--terracota);
+  color: #ffffff;
 }
 
 .dica-produto {
