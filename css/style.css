@@ -374,6 +374,11 @@ main {
   }
 }
 
+@media (max-width: 560px) {
+  .container-cabecalho {
+    justify-content: center;
+  }
+}
 @media (max-width: 520px) {
   .popover-voltar {
     width: fit-content;
