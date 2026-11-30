@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contribua com o Comércio Local | Feira da Quebrada</title>
+    <meta
+      name="description"
+      content="Apoie a Feira da Quebrada e ajude pequenos empreendedores locais a crescer. Faça sua contribuição e fortaleça o comércio da comunidade."
+    />
+    <link rel="icon" href="../assets/icons/coroa.svg" type="svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Nunito:wght@200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/apoio.css" />
+  </head>
+  <body>
+    <header id="cabecalho"></header>
+    <main class="pagina-apoio">
+      <section class="tela ativa">
+        <form id="formulario-apoio">
+          <fieldset class="grupo-formulario">
+            <legend>Apoio financeiro</legend>
+            <div id="apoio-cartao">
+              <div class="campo">
+                <label for="numero-cartao"
+                  >Número do cartão<span>*</span></label
+                >
+                <input
+                  type="text"
+                  id="numero-cartao"
+                  placeholder="Ex.: 0000 0000 0000 0000"
+                />
+              </div>
+              <div class="campo">
+                <label for="nome-cartao"
+                  >Nome impresso no cartão<span>*</span></label
+                >
+                <input
+                  type="text"
+                  id="nome-cartao"
+                  placeholder="Ex.: MARIA SILVA"
+                />
+              </div>
+              <div class="campos-lado">
+                <div class="campo">
+                  <label for="validade">Validade<span>*</span></label>
+                  <input type="text" id="validade" placeholder="Ex.: 12/30" />
+                </div>
+                <div class="campo">
+                  <label for="cvv">CVV<span>*</span></label>
+                  <input type="text" id="cvv" placeholder="Ex.: 123" />
+                </div>
+              </div>
+              <div class="campos-lado">
+                <div class="campo">
+                  <label for="valor">Valor<span>*</span></label>
+                  <input type="text" id="valor" value="R$ 15,00" readonly />
+                </div>
+                <div class="campo">
+                  <label for="parcelas">Selecione parcelas<span>*</span></label>
+                  <select id="parcelas">
+                    <option value="">Selecione</option>
+                    <option value="1">1x</option>
+                    <option value="2">2x</option>
+                    <option value="3">3x</option>
+                  </select>
+                </div>
+              </div>
+              <a href="agradecimento.html" class="botao-principal">
+                QUERO FINANCIAR SONHOS
+              </a>
+              <div class="alternativa">
+                <span>Prefere Pix ou boleto?</span>
+                <button type="button" id="botao-pix">Clique aqui</button>
+              </div>
+            </div>
+            <div id="apoio-pix" class="oculto">
+              <div id="valor-pixEmpreendedor">R$15,00</div>
+              <h2>Escolha uma forma de pagamento</h2>
+              <div class="opcoes-pagamento">
+                <div class="opcao">
+                  <h3>Pix</h3>
+                  <div class="grupo-codigo">
+                    <div class="qr-code" aria-label="QR Code demonstrativo">
+                      <div class="qr-padrao"></div>
+                    </div>
+                    <p>QR Code ilustrativo</p>
+                  </div>
+                  <div class="grupo-copiar">
+                    <button
+                      type="button"
+                      class="botao-secundario-pix"
+                      id="copiar-pix"
+                    >
+                      Copiar código Pix
+                    </button>
+                    <p class="mensagem-copiado" id="mensagem-pix"></p>
+                  </div>
+                </div>
+                <div class="opcao">
+                  <h3>Boleto</h3>
+                  <div class="grupo-codigo">
+                    <div
+                      class="codigo-barras"
+                      aria-label="Código de barras demonstrativo"
+                    ></div>
+                    <p>Código de barras ilustrativo</p>
+                  </div>
+                  <div class="grupo-copiar">
+                    <button
+                      type="button"
+                      class="botao-secundario-barra"
+                      id="copiar-boleto"
+                    >
+                      Copiar código de barras
+                    </button>
+                    <p class="mensagem-copiado" id="mensagem-boleto"></p>
+                  </div>
+                </div>
+              </div>
+              <p class="mensagem-pagamento">
+                Esta é uma demonstração acadêmica. Os códigos apresentados são
+                ilustrativos e não permitem realizar pagamentos.
+              </p>
+              <div class="voltar">
+                <span>Prefere pagar com cartão?</span>
+                <button type="button" id="botao-cartao">
+                  Voltar para cartão
+                </button>
+              </div>
+              <a href="agradecimento.html" class="botao-principal">CONTINUAR</a>
+            </div>
+          </fieldset>
+        </form>
+        <p class="aviso">
+          🔒 Seus dados estão protegidos e serão utilizados apenas para a
+          finalidade de apoio.
+        </p>
+      </section>
+    </main>
+    <footer id="rodape"></footer>
+    <script src="../js/apoio.js"></script>
+    <script type="module" src="../js/script.js"></script>
+  </body>
+</html>
