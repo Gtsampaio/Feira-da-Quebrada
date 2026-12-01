@@ -23,7 +23,8 @@
 }
 
 .botao-cadastrar {
-  display: inline-flex;
+  /* display: inline-flex; */
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 8px;

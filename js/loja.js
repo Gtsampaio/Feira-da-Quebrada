@@ -106,3 +106,18 @@ if (!empreendedor) {
   carregarEmpreendedor();
   carregarProdutos();
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const perfil = sessionStorage.getItem("perfilUsuario");
+  const idEmpreendedorLogado = sessionStorage.getItem("empreendedorLogado");
+  const params = new URLSearchParams(window.location.search);
+  const idLojaAtual = params.get("id");
+
+  if (
+    perfil === "empreendedor" &&
+    idEmpreendedorLogado &&
+    idEmpreendedorLogado === idLojaAtual
+  ) {
+    document.body.classList.add("eh-empreendedor");
+  }
+});

@@ -13,14 +13,25 @@ export default function createHeader() {
             <li><a href="${root}/index.html">Início</a></li>
             <li><a href="${root}/pages/catalogo.html">Catálogo</a></li>
             <li><a href="${root}/pages/parceiros.html">Parceiros</a></li>
-            <li><a href="${root}/pages/cadastro.html">Cadastro</a></li>
             <li><a href="${root}/pages/login.html">Login</a></li>
             <li>
-              <button type="button" class="btn-icone" aria-label="Pesquisar">
+              <button type="button" id="btn-pesquisa-header" class="btn-icone" aria-label="Pesquisar">
                 <img src="${root}/assets/icons/lupa.svg" alt="" aria-hidden="true" />
               </button>
             </li>
           </ul>
         </nav>
       </div>`;
+
+  const btnPesquisaHeader = document.getElementById("btn-pesquisa-header");
+  if (btnPesquisaHeader) {
+    btnPesquisaHeader.addEventListener("click", () => {
+      const inputPesquisa = document.getElementById("buscar-produtos");
+      if (inputPesquisa) {
+        inputPesquisa.focus();
+      } else {
+        window.location.href = `${root}/pages/catalogo.html?focarBusca=true`;
+      }
+    });
+  }
 }

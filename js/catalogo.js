@@ -163,4 +163,23 @@ filtros.forEach((filtro) => {
   filtro.classList.toggle("ativo", filtro.dataset.categoria === categoriaAtual);
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const btnCadastrar = document.querySelector(".botao-cadastrar");
+  const logado = sessionStorage.getItem("usuarioLogado");
+  if (logado) {
+    btnCadastrar.style.display = "inline-flex";
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("focarBusca") === "true") {
+    const inputPesquisa = document.getElementById("buscar-produtos");
+    if (inputPesquisa) {
+      inputPesquisa.focus();
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }
+});
+
 renderizarProdutos();
