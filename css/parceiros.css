@@ -78,7 +78,8 @@
   padding: 20px;
   border: 1.5px solid var(--verde);
   border-radius: 9px;
-  box-shadow: 8px 9px 0 rgba(40, 43, 40, 0.3);
+  background: color-mix(in srgb, var(--verde) 30%, transparent);
+  box-shadow: 8px 9px 10px rgba(40, 43, 40, 0.3);
 }
 
 .pagina-parceiros .impacto-parceiros ul {
@@ -114,7 +115,8 @@
   padding: 20px;
   border: 1.5px solid var(--verde);
   border-radius: 9px;
-  box-shadow: 8px 9px 0 rgba(40, 43, 40, 0.3);
+  background: color-mix(in srgb, var(--terracota) 30%, transparent);
+  box-shadow: 8px 9px 10px rgba(40, 43, 40, 0.3);
 }
 
 .pagina-parceiros .texto-depoimento {

@@ -105,11 +105,36 @@
   font-size: 1.2rem;
 }
 
+#editar-empreendedor {
+  position: absolute;
+  bottom: 0px;
+  right: -10px;
+  background-color: #666666;
+  border-radius: 40%;
+  border: 1px solid #ffffff;
+}
+
 .pagina-loja .acoes-perfil {
   display: flex;
   justify-content: center;
   gap: 12px;
   margin-top: 15px;
+}
+
+.pagina-loja .se-empreendedor {
+  display: none;
+}
+
+body.eh-empreendedor .pagina-loja .se-cliente {
+  display: none;
+}
+
+body.eh-empreendedor .pagina-loja .acoes-perfil.se-empreendedor {
+  display: flex;
+}
+
+body.eh-empreendedor .pagina-loja img.se-empreendedor {
+  display: block;
 }
 
 .pagina-loja .acoes-perfil button {
@@ -169,7 +194,8 @@
   margin-top: 28px;
   padding-top: 15px;
   padding-bottom: 15px;
-  border: 2px solid var(--terracota);
+  background: linear-gradient(to right, var(--verde) 40%, var(--terracota));
+  color: white;
   border-radius: 8px;
 }
 
@@ -208,6 +234,8 @@
 }
 
 .pagina-loja .card-produto-loja {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   border-radius: 10px;
@@ -230,6 +258,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  flex: 1;
   gap: 3px;
   padding: 8px;
 }
@@ -244,7 +273,8 @@
 }
 
 .pagina-loja .informacoes-produto strong {
-  margin-top: 3px;
+  margin-top: auto;
+  padding-top: 6px;
   font-size: 0.95rem;
 }
 
@@ -353,17 +383,17 @@
 }
 
 .card-produto-loja {
-    position: relative;
+  position: relative;
 }
 
 .card-produto-loja > .selo-vip {
-    position: absolute;
-    width: 32px !important;
-    height: 32px !important;
-    right: 10px;
-    bottom: 10px;
-    object-fit: contain;
-    z-index: 2;
+  position: absolute;
+  width: 32px !important;
+  height: 32px !important;
+  right: 10px;
+  bottom: 10px;
+  object-fit: contain;
+  z-index: 2;
 }
 
 @media (max-width: 750px) {
@@ -398,6 +428,10 @@
 
   .pagina-loja .estatisticas-loja span {
     font-size: 0.7rem;
+  }
+
+  .pagina-loja .sobre-loja {
+    background: linear-gradient(var(--verde) 40%, var(--terracota));
   }
 
   .pagina-loja .sobre-loja,
