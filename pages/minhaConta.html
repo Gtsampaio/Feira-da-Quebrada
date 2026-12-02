@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar Perfil | Feira da Quebrada</title>
+    <link rel="icon" href="../assets/icons/coroa.svg" type="svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&family=Nunito:wght@200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/minhaConta.css" />
+  </head>
+  <body>
+    <header id="cabecalho"></header>
+    <main class="pagina-perfil">
+      <section class="perfil-container">
+        <header class="perfil-cabecalho">
+          <div>
+            <h1>Meu Perfil</h1>
+            <p>Gerenciar e proteger a sua conta</p>
+          </div>
+          <div class="status-verificado">Perfil verificado</div>
+        </header>
+        <div class="perfil-conteudo">
+          <aside class="perfil-foto">
+            <div class="foto-container">
+              <img src="" alt="Foto de perfil" id="foto-perfil" />
+              <img
+                src="../assets/icons/coroa.svg"
+                alt="Perfil verificado"
+                class="icone-coroa"
+                hidden
+              />
+            </div>
+            <label for="selecionar-foto" class="botao-selecionar-foto">
+              Selecionar a imagem
+            </label>
+            <input
+              type="file"
+              id="selecionar-foto"
+              name="foto"
+              accept=".jpg,.jpeg,.png"
+              hidden
+            />
+            <small>
+              Formatos aceitos: JPG, PNG.<br />
+              Tamanho máximo 2000px
+            </small>
+          </aside>
+          <form class="formulario-perfil" id="formulario-perfil">
+            <div class="campos-perfil">
+              <div class="coluna-perfil">
+                <div class="campo-perfil">
+                  <label for="nome">Nome completo<span>*</span></label>
+                  <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Nome completo"
+                    required
+                  />
+                </div>
+                <div class="campo-perfil">
+                  <label for="nome-loja">Nome da loja<span>*</span></label>
+                  <input
+                    type="text"
+                    id="nome-loja"
+                    name="nomeLoja"
+                    placeholder="Nome da loja"
+                    required
+                  />
+                </div>
+                <div class="campo-perfil">
+                  <label for="email">E-mail<span>*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="E-mail"
+                    required
+                  />
+                </div>
+                <div class="campo-perfil">
+                  <label for="telefone">Telefone<span>*</span></label>
+                  <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    placeholder="Telefone"
+                    required
+                  />
+                </div>
+                <div class="campo-perfil">
+                  <label for="sobre">Sobre<span>*</span></label>
+                  <textarea
+                    id="sobre"
+                    name="sobre"
+                    placeholder="Conte um pouco sobre seu negócio..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+              <div class="coluna-perfil">
+                <div class="campo-perfil">
+                  <label for="nascimento">
+                    Data de nascimento<span>*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="nascimento"
+                    name="nascimento"
+                    placeholder="DD/MM/AAAA"
+                  />
+                </div>
+                <div class="campo-perfil">
+                  <label for="cidade">Cidade<span>*</span></label>
+                  <input
+                    type="text"
+                    id="cidade"
+                    name="cidade"
+                    placeholder="Cidade"
+                  />
+                </div>
+                <div class="campo-perfil">
+                  <label for="estado">Estado<span>*</span></label>
+                  <input
+                    type="text"
+                    id="estado"
+                    name="estado"
+                    placeholder="Estado"
+                  />
+                </div>
+                <div class="alterar-senha">
+                  <button type="button" id="alterar-senha">Mudar senha</button>
+                  <button
+                    type="button"
+                    class="botao-verificacao"
+                    popovertarget="caixa-codigo"
+                  >
+                    Enviar código de verificação
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="botao-excluir-conta"
+                  id="excluir-conta"
+                  popovertarget="caixa-excluir"
+                >
+                  EXCLUIR MINHA CONTA
+                </button>
+              </div>
+            </div>
+            <div class="perfil-acoes">
+              <button
+                type="button"
+                class="botao-salvar"
+                popovertarget="caixa-salvar"
+              >
+                Salvar alterações
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div id="caixa-salvar" class="caixa-popover" popover>
+      <div class="popover-titulo">
+        <img src="../assets/icons/coroa.svg" alt="" />
+        <h2>Alterações Salvas!</h2>
+      </div>
+      <div class="popover-mensagem">
+        <p>
+          A alteração dos dados da sua loja foi realizada com sucesso e já está
+          em fase de análise. Para garantir que você não perca nenhum detalhe,
+          fique atento à sua caixa de entrada (e à pasta de spam, se for o
+          caso).
+        </p>
+        <p>Em breve teremos novidades!</p>
+      </div>
+      <a href="../index.html" class="popover-voltar"> Voltar ao início </a>
+    </div>
+    <div id="caixa-codigo" class="caixa-popover" popover>
+      <div class="popover-titulo">
+        <img src="../assets/icons/coroa.svg" alt="" />
+        <h2>Código Enviado!</h2>
+      </div>
+      <div class="popover-mensagem">
+        <p>
+          O código de verificação já foi enviado. Para garantir que você não
+          perca nenhum detalhe, fique atento à sua caixa de entrada (e à pasta
+          de spam, se for o caso).
+        </p>
+        <p>Altere a senha pelo email!</p>
+      </div>
+      <a href="../index.html" class="popover-voltar"> Voltar ao início </a>
+    </div>
+    <div id="caixa-excluir" class="caixa-popover" popover>
+      <div class="popover-titulo">
+        <img src="../assets/icons/coroa.svg" alt="" />
+        <h2>Tem certeza que deseja excluir sua conta?</h2>
+      </div>
+      <div class="popover-mensagem">
+        <p>
+          Seus dados serão excluidos permanentemente e essa opção NÃO PODE SER
+          DESFEITA.
+        </p>
+        <p>Altere a senha pelo email!</p>
+      </div>
+      <a id="popover-nexcluir" href="" class="popover-voltar">
+        Mudei de ideia, NÃO quero excluir</a
+      >
+      <a id="popover-excluir" href="../index.html" class="popover-voltar">
+        EXCLUIR MINHA CONTA<br>(confirme sua indetidade pelo email)</a
+      >
+    </div>
+    <footer id="rodape"></footer>
+    <script type="module" src="../js/minhaConta.js"></script>
+    <script type="module" src="../js/script.js"></script>
+  </body>
+</html>
