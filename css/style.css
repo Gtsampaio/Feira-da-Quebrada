@@ -70,14 +70,17 @@ main {
   border: none;
   padding: 0;
   cursor: pointer;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
   font-size: 18px;
   transition:
     transform 0.3s ease,
     color 0.2s ease;
-  }
-  
-  .navegacao ul a:hover,
-  .navegacao ul .btn-sair:hover {
+}
+
+.navegacao ul a:hover,
+.navegacao ul .btn-sair:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
   transform: scale(1.05);
@@ -267,7 +270,8 @@ main {
     gap: 24px;
   }
 
-  .navegacao ul a {
+  .navegacao ul a,
+  .navegacao ul .btn-sair {
     font-size: 17px;
   }
 
@@ -314,7 +318,8 @@ main {
     gap: 18px;
   }
 
-  .navegacao ul a {
+  .navegacao ul a,
+  .navegacao ul .btn-sair {
     font-size: 16px;
   }
 
@@ -407,7 +412,8 @@ main {
     gap: 12px 18px;
   }
 
-  .navegacao ul a {
+  .navegacao ul a,
+  .navegacao ul .btn-sair {
     font-size: 15px;
   }
 
