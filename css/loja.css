@@ -137,7 +137,8 @@ body.eh-empreendedor .pagina-loja img.se-empreendedor {
   display: block;
 }
 
-.pagina-loja .acoes-perfil button {
+.pagina-loja .acoes-perfil button,
+.pagina-loja .acoes-perfil .button {
   width: 45%;
   min-height: 30px;
   border: 1px solid #ffffff;
@@ -146,11 +147,14 @@ body.eh-empreendedor .pagina-loja img.se-empreendedor {
   color: #ffffff;
   font-family: inherit;
   font-size: 1rem;
-  cursor: pointer;
   transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.pagina-loja .acoes-perfil button:hover {
+.pagina-loja .acoes-perfil button:hover,
+.pagina-loja .acoes-perfil .button:hover {
   background-color: var(--verde);
   border-color: var(--verde);
 }

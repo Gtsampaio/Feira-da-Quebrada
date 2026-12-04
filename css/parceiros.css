@@ -61,6 +61,9 @@
 .pagina-parceiros .descricao-parceiro {
   min-width: 0;
 }
+.pagina-parceiros .descricao-parceiro a {
+  color: inherit;
+}
 
 .pagina-parceiros .descricao-parceiro h2 {
   margin-bottom: 4px;
