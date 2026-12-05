@@ -41,4 +41,27 @@ export default function createHeaderEmpreendedor() {
       window.location.href = `${root}/index.html`;
     });
   }
+  let ultimaPosicaoScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    if (window.innerWidth > 768) {
+      headerEmpreendedor.classList.remove("esconder");
+      return;
+    }
+
+    const posicaoAtual =
+      window.pageYOffset || document.documentElement.scrollTop;
+
+    if (posicaoAtual <= 0) {
+      headerEmpreendedor.classList.remove("esconder");
+      return;
+    }
+
+    if (posicaoAtual > ultimaPosicaoScroll) {
+      headerEmpreendedor.classList.add("esconder");
+    } else {
+      headerEmpreendedor.classList.remove("esconder");
+    }
+    ultimaPosicaoScroll = posicaoAtual;
+  });
 }

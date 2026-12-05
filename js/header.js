@@ -34,4 +34,27 @@ export default function createHeader() {
       }
     });
   }
+  let ultimaPosicaoScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    if (window.innerWidth > 768) {
+      header.classList.remove("esconder");
+      return;
+    }
+
+    const posicaoAtual =
+      window.pageYOffset || document.documentElement.scrollTop;
+
+    if (posicaoAtual <= 0) {
+      header.classList.remove("esconder");
+      return;
+    }
+
+    if (posicaoAtual > ultimaPosicaoScroll) {
+      header.classList.add("esconder");
+    } else {
+      header.classList.remove("esconder");
+    }
+    ultimaPosicaoScroll = posicaoAtual;
+  });
 }
