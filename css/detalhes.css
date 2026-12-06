@@ -353,6 +353,13 @@ main {
     gap: 18px;
   }
 
+  .selo-vip::after {
+    content: "Essa é a prova que você apoia a nossa comunidade e passou nos nossos testes de confiança!";
+    top: 120%;
+    left: -350%;
+    min-width: 250px;
+  }
+
   .galeria-produto {
     padding-right: 0;
     border-right: none;
