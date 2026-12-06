@@ -8,7 +8,7 @@ export default function createHeaderEmpreendedor() {
   const empreendedor = empreendedores.find((item) => item.id === idLogado);
   const fotoPerfil = empreendedor
     ? `${root}/${empreendedor.foto}`
-    : `${root}/assets/imgs/perfil-padrao.png`;
+    : `${root}/assets/img/perfil-padrao.png`;
   headerEmpreendedor.innerHTML = `<div class="container-cabecalho">
         <div class="logo">
           <a href="${root}/index.html">
@@ -26,7 +26,7 @@ export default function createHeaderEmpreendedor() {
             </li>
             <li>
               <a href="${root}/pages/loja.html?id=${idLogado}" class="perfil-logado">
-                <img src="${root}/${fotoPerfil}" alt="Foto de perfil">
+                <img src="/${fotoPerfil}" alt="Foto de perfil">
               </a>
             </li>
           </ul>
