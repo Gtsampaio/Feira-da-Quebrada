@@ -6,9 +6,10 @@ export default function createHeaderEmpreendedor() {
   const root = isSubpage ? ".." : ".";
   const idLogado = Number(sessionStorage.getItem("empreendedorLogado"));
   const empreendedor = empreendedores.find((item) => item.id === idLogado);
-  const fotoPerfil = empreendedor
-    ? `${root}/${empreendedor.foto}`
-    : `${root}/assets/img/perfil-padrao.png`;
+  const caminhoLimpo = empreendedor?.foto
+    ? empreendedor.foto.replace(/^\.\.\//, "")
+    : "assets/img/perfil-padrao.png";
+  const fotoPerfil = `${root}/${caminhoLimpo}`;
   headerEmpreendedor.innerHTML = `<div class="container-cabecalho">
         <div class="logo">
           <a href="${root}/index.html">
@@ -26,7 +27,7 @@ export default function createHeaderEmpreendedor() {
             </li>
             <li>
               <a href="${root}/pages/loja.html?id=${idLogado}" class="perfil-logado">
-                <img src="/${fotoPerfil}" alt="Foto de perfil">
+                <img src="${fotoPerfil}" alt="Foto de perfil">
               </a>
             </li>
           </ul>

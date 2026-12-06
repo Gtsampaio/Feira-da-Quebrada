@@ -20,7 +20,7 @@ if (!empreendedor) {
   const fotoPerfil = document.getElementById("foto-perfil");
 
   if (empreendedor.foto) {
-    fotoPerfil.src = `../${empreendedor.foto}`;
+    fotoPerfil.src = empreendedor.foto;
   }
 
   const statusVerificado = document.querySelector(".status-verificado");
