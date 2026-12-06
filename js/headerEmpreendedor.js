@@ -26,7 +26,7 @@ export default function createHeaderEmpreendedor() {
             </li>
             <li>
               <a href="${root}/pages/loja.html?id=${idLogado}" class="perfil-logado">
-                <img src="${fotoPerfil}" alt="Foto de perfil">
+                <img src="${root}/${fotoPerfil}" alt="Foto de perfil">
               </a>
             </li>
           </ul>
