@@ -81,6 +81,20 @@ A plataforma Feira da Quebrada está disponível online para navegação e explo
 
 🔗 **[Acessar o projeto publicado](https://gtsampaio.github.io/Feira-da-Quebrada/)**
 
+### Acesso para demonstração
+
+Para testar as funcionalidades da plataforma, utilize as credenciais dos empreendedores cadastrados. O padrão de acesso utilizado nesta versão acadêmica é:
+
+- **E-mail:** nome do empreendedor + `@gmail.com`
+- **Senha:** nome do empreendedor + `123`
+
+**Exemplo:**
+
+- E-mail: `anasouza@gmail.com`
+- Senha: `anasouza123`
+
+_Observação: as credenciais seguem um padrão simplificado, utilizado exclusivamente para fins de demonstração acadêmica._
+
 ## Prévia do projeto
 
 <table>
